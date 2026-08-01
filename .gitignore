@@ -1,0 +1,51 @@
+# ==========================================
+# VS Code
+# ==========================================
+.vscode/
+*.code-workspace
+
+# ==========================================
+# Sensitive Data & Environment Variables
+# (Never push credentials or keys to Git)
+# ==========================================
+.env
+secrets/
+*.env.local
+*.pem
+*.key
+*.crt
+
+# ==========================================
+# Host Data & Persistent Volumes
+# ==========================================
+data/
+mariadb_data/
+wordpress_data/
+*.sql
+*.sqlite
+*.db
+
+# ==========================================
+# Virtual Machine & Disk Images
+# ==========================================
+*.vdi
+*.vbox
+*.vbox-prev
+*.vmdk
+*.iso
+*.sav
+*.log
+
+# ==========================================
+# Editor Files (Vim & System Junk)
+# ==========================================
+# Vim swap files
+.*.swp
+.*.swo
+*~
+.netrwhist
+
+# OS generated files
+.DS_Store
+.directory
+Thumbs.db
