@@ -2,7 +2,8 @@ FROM	debian:bullseye
 
 RUN		apt update && apt install -y \
 		nginx \
-		openssl
+		openssl && \
+		rm -rf /var/lib/apt/lists*
 
 RUN		mkdir -p /etc/ssl/private /etc/ssl/certs && \
 		openssl req -x509 -nodes -days 10 -newkey rsa:2048 \
