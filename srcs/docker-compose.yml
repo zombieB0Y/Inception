@@ -1,0 +1,65 @@
+
+services:
+  # --- SERVICE 1: MARIADB ---
+  mariadb:
+    build: ./requirements/mariadb
+    container_name: mariadb
+    image: mariadb:v1
+    env_file:
+      - .env
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - inception_network
+    restart: always
+
+  # --- SERVICE 2: WORDPRESS ---
+  wordpress:
+    build: ./requirements/wordpress
+    container_name: wordpress
+    image: wordpress:v1
+    env_file:
+      - .env
+    volumes:
+      - wordpress_data:/var/www/html
+    networks:
+      - inception_network
+    depends_on:
+      - mariadb # Tells Compose to start MariaDB before WordPress
+    restart: always
+
+  # --- SERVICE 3: NGINX ---
+  nginx:
+    build: ./requirements/nginx
+    container_name: nginx
+    image: nginx:v1
+    ports:
+      - "443:443" # Expose HTTPS port to host
+    volumes:
+      - wordpress_data:/var/www/html # Shared volume to read static web files
+    networks:
+      - inception_network
+    depends_on:
+      - wordpress # Starts after WordPress
+    restart: always
+
+# --- TOP-LEVEL NETWORKS ---
+networks:
+  inception_network:
+    driver: bridge
+
+# --- TOP-LEVEL VOLUMES ---
+volumes:
+  mariadb_data:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: '/home/zoentifi/data/mariadb'
+
+  wordpress_data:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: '/home/zoentifi/data/wordpress'

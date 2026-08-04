@@ -13,9 +13,6 @@ RUN		mkdir -p /etc/ssl/private /etc/ssl/certs && \
 
 EXPOSE 443
 
-RUN mkdir -p /var/www/html && \
-    echo "<h1>Hello from Nginx TLS v1.3!</h1>" > /var/www/html/index.html
-
 COPY conf/default.conf /etc/nginx/conf.d/default.conf
 
 CMD [ "nginx", "-g", "daemon off;" ]
