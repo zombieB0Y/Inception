@@ -42,6 +42,29 @@ services:
     depends_on:
       - wordpress # Starts after WordPress
     restart: always
+  
+  #bonuss
+  static_site:
+    build: ./requirements/bonus/static_site
+    container_name: static_site
+    image: static_site:v1
+    restart: always
+    networks:
+      - inception_network
+  cadvisor:
+    build: ./requirements/bonus/cAdvisor
+    container_name: cadvisor
+    image: cadvisor:v1
+    restart: always
+    privileged: true
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    networks:
+      - inception_network
 
 # --- TOP-LEVEL NETWORKS ---
 networks:

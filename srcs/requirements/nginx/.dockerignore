@@ -1,0 +1,11 @@
+.env
+*.crt
+*.key
+*.pem
+.git
+.gitignore
+*.swp
+*.swo
+*~
+*.log
+*.tmp
