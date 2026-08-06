@@ -25,7 +25,7 @@ services:
     networks:
       - inception_network
     depends_on:
-      - mariadb # Tells Compose to start MariaDB before WordPress
+      - mariadb
     restart: always
 
   # --- SERVICE 3: NGINX ---
@@ -34,13 +34,13 @@ services:
     container_name: nginx
     image: nginx:v1
     ports:
-      - "443:443" # Expose HTTPS port to host
+      - "443:443"
     volumes:
-      - wordpress_data:/var/www/html # Shared volume to read static web files
+      - wordpress_data:/var/www/html
     networks:
       - inception_network
     depends_on:
-      - wordpress # Starts after WordPress
+      - wordpress
     restart: always
   
   #bonuss
