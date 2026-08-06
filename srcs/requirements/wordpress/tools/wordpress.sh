@@ -2,8 +2,8 @@
 set -e
 
 echo "Wait MariaDB"
-until mariadb-admin ping -h"mariadb" --silent; do
-    echo "sleep"
+until mariadb-admin ping -h "mariadb" -P 3306 -u root -p"${MYSQL_ROOT_PASSWORD}" --silent; do
+    echo "waiting for mariadb..."
     sleep 2
 done
 echo "MariaDB up"
@@ -39,9 +39,7 @@ else
     echo "WordPress is already installed and configured."
 fi
 
-# Ensure web root ownership is set to www-data (Nginx / PHP-FPM default user)
 chown -R www-data:www-data /var/www/html
 
-# Start PHP-FPM in the foreground (-F flag stops it from daemonizing/exiting)
 echo "Starting PHP-FPM..."
-exec php-fpm7.4 -F
+exec php-fpm8.2 -F
